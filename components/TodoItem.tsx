@@ -8,26 +8,27 @@ type Props = {
 };
 
 export default function TodoItem({ task, onToggle, onRemove }: Props) {
-  return (
-    <Pressable
-      onPress={() => onToggle(task.id)}
-      style={styles.row}
-    > 
-            <Text
-              style={[
-                styles.text,
-                task.done && styles.doneText,
-              ]}
-            >
-              {task.text}
-            </Text>
-        
+    return (
         <Pressable
-          onPress={() => onRemove(task.id)} style={styles.removeButton}>
-            <Text style={styles.removeButtonText}>Remove</Text>
+            onPress={() => onToggle(task.id)}
+            style={styles.row}
+        >
+            <Text
+                style={[
+                    styles.text,
+                    task.done && styles.doneText,
+                ]}
+            >
+                {task.text}
+            </Text>
+            <Pressable
+                onPress={() => onRemove(task.id)}
+                style={styles.removeButton}
+            >
+                <Text style={styles.removeButtonText}>Remove</Text>
+            </Pressable>
         </Pressable>
-    </Pressable>
-  );
+    );
 }
 
 

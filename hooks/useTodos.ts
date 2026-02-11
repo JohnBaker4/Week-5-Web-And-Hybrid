@@ -38,22 +38,22 @@ export function useTodos() {
         { id: '1', text: 'Finish assignment', done: false },
         { id: '2', text: 'Play Dark Souls', done: true },
         { id: '3', text: 'Blast metal music', done: false },
-      ];
+    ];
 
-  const [tasks, dispatch] = useReducer(todoReducer, initialTasks);
+    const [tasks, dispatch] = useReducer(todoReducer, initialTasks);
 
-  const addTask = (text: string) => {
-    if (!text.trim()) return;
-       dispatch({ type: 'ADD', title: text });
-  };
+    const addTask = (text: string) => {
+        if (!text.trim()) return;
+        dispatch({ type: 'ADD', title: text });
+    };
 
-  const toggleTask = (id: string) => {
-       dispatch({ type: 'TOGGLE', id: id });
-  };
+    const toggleTask = (id: string) => {
+        dispatch({ type: 'TOGGLE', id: id });
+    };
 
-  const removeTask = (id: string) => {
-       dispatch({ type: 'REMOVE', id: id });
-  };
+    const removeTask = (id: string) => {
+        dispatch({ type: 'REMOVE', id: id });
+    };
 
-  return { tasks, addTask, toggleTask, removeTask };
+    return { tasks, addTask, toggleTask, removeTask };
 }

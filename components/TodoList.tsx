@@ -9,14 +9,14 @@ type Props = {
 };
 
 export default function TodoList({ tasks, onToggle, onRemove }: Props) {
-  return (
-    <FlatList
-      data={tasks}
-      keyExtractor={(item) => item.id}
-      renderItem={({ item }) => (  
-      <TodoItem task={item} onToggle={onToggle} onRemove={onRemove}/>
-      )}
-    />
-  );
+    return (
+        <FlatList
+            data={tasks}
+            keyExtractor={(item) => item.id}
+            renderItem={({ item }) => (
+                <TodoItem task={item} onToggle={onToggle} onRemove={onRemove} />
+            )}
+        />
+    );
 }
 

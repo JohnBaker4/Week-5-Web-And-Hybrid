@@ -4,41 +4,35 @@ import TodoList from './components/TodoList';
 import { useTodos } from './hooks/useTodos';
 
 export default function App() {
-  const { tasks, addTask, toggleTask, removeTask } = useTodos();
-  const [text, setText] = useState('');
+    const { tasks, addTask, toggleTask, removeTask } = useTodos();
+    const [text, setText] = useState('');
 
-  return (
-    <SafeAreaView style={styles.container}>
-      <Text style={styles.title}>Todo List</Text>
-        
-        <TextInput
-          placeholder="Add a new task"
-          keyboardType="default"
-          value={text}
-          onChangeText={setText}
-          style={styles.input}
-        />
-
-          <Pressable 
-            style={styles.button} 
-            onPress={() => {
-              addTask(text)
-              setText('');
-            }}
-          >
-
-            <Text style={styles.buttonText}>Add Task</Text>
-          </Pressable>
-
-
-            <TodoList 
-              tasks={tasks} 
-              onToggle={toggleTask} 
-              onRemove={removeTask}
+    return (
+        <SafeAreaView style={styles.container}>
+            <Text style={styles.title}>Todo List</Text>
+            <TextInput
+                placeholder="Add a new task"
+                keyboardType="default"
+                value={text}
+                onChangeText={setText}
+                style={styles.input}
             />
-
-    </SafeAreaView>
-  );
+            <Pressable
+                style={styles.button}
+                onPress={() => {
+                    addTask(text);
+                    setText('');
+                }}
+            >
+                <Text style={styles.buttonText}>Add Task</Text>
+            </Pressable>
+            <TodoList
+                tasks={tasks}
+                onToggle={toggleTask}
+                onRemove={removeTask}
+            />
+        </SafeAreaView>
+    );
 }
 
 
